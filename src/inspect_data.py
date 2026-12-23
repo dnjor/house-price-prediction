@@ -1,64 +1,51 @@
 
-from csv import DictReader
 from pathlib import Path
+from random import random
 
-data_to_inspect = ["sqft_living", "price"]
+from utils import load_csv, is_valid_number
 
 
-def check_fields(value):
-    """
-    Checks whether a CSV value can be converted to a number.
-    """
-    if value is None or value.strip() == "":
-        return False
-
-    try:
-        float(value)
-        return True
-    except ValueError:
-        return False
+DATA_COLUMNS = ["sqft_living", "price"]
 
 
 def inspect_data(file_path):
+    rows = load_csv(file_path)
 
-    total_records = 0
-    invalid_sqft = 0
-    invalid_price = 0
+    invalid_counts = {
+        column: 0 for column in DATA_COLUMNS
+    }
 
-    with open(file_path, mode="r", encoding="utf-8") as csvfile:
-        reader = DictReader(csvfile)
+    print("FIRST FIVE RECORDS")
+    print("------------------")
 
-        for i, row in enumerate(reader):
+    for index, row in enumerate(rows):
+        for column in DATA_COLUMNS:
+            if not is_valid_number(row.get(column)):
+                invalid_counts[column] += 1
 
-            total_records += 1
-
-            sqft_valid = check_fields(row.get("sqft_living"))
-            price_valid = check_fields(row.get("price"))
-
-            if not sqft_valid:
-                invalid_sqft += 1
-
-            if not price_valid:
-                invalid_price += 1
-
-            if i < 5:
-                print({
-                    "sqft_living": row.get("sqft_living"),
-                    "price": row.get("price")
-                })
+        if index < 5:
+            print({
+                column: row.get(column)
+                for column in DATA_COLUMNS
+            })
 
     print("\nDATASET INSPECTION")
     print("------------------")
-    print(f"Total records: {total_records}")
-    print(f"Invalid sqft_living: {invalid_sqft}")
-    print(f"Invalid price: {invalid_price}")
+    print(f"Total records: {len(rows)}")
+
+    for column, count in invalid_counts.items():
+        print(f"Invalid {column}: {count}")
 
 
 def main():
     project_root = Path(__file__).resolve().parent.parent
-    file_path = project_root / "data" / "raw" / "kc_house_data.csv"
+
+    file_path = (
+        project_root / "data" / "raw" / "kc_house_data.csv"
+    )
 
     inspect_data(file_path)
+    random.seed(42)
 
 
 if __name__ == "__main__":
