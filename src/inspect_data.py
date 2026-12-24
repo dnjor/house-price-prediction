@@ -1,3 +1,6 @@
+# Purpose: Inspect the original dataset.
+# Check columns, data types, missing values, and sample rows.
+# No data cleaning or model training happens here.
 
 from pathlib import Path
 from random import random

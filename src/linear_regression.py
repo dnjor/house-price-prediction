@@ -1,3 +1,6 @@
+# Purpose: Implement Linear Regression from scratch.
+# Define prediction, loss, gradient, and parameter updates.
+# Train the model using Gradient Descent.
 
 class LinearRegression:
 
@@ -49,3 +52,45 @@ class LinearRegression:
         bias_gradient = 2 * prediction_errors.mean()
 
         return weight_gradient, bias_gradient
+
+    
+    def update_parameters(self, weight_gradient, bias_gradient, learning_rate):
+
+        # Weight update: w = w - (learning rate * weight gradient)
+        self.weight -= learning_rate * weight_gradient
+
+        # Bias update: b = b - (learning rate * bias gradient)
+        self.bias -= learning_rate * bias_gradient
+
+    
+    def fit(self, house_features, actual_prices, learning_rate, epochs):
+
+        # Store loss after each epoch
+        loss_history = []
+
+        for epoch in range(epochs):
+
+            # Calculate weight and bias gradients
+            weight_gradient, bias_gradient = self.calculate_gradients(
+                house_features, actual_prices
+            )
+
+            # Update model parameters
+            self.update_parameters(
+                weight_gradient,
+                bias_gradient,
+                learning_rate
+            )
+
+            # Generate updated predictions
+            predicted_prices = self.predict(house_features)
+
+            # Calculate updated MSE
+            loss = self.calculate_loss(
+                actual_prices, predicted_prices
+            )
+
+            # Record loss for monitoring
+            loss_history.append(loss)
+
+        return loss_history

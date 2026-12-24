@@ -1,3 +1,6 @@
+# Purpose: Clean and prepare the raw dataset.
+# Handle missing values and select relevant columns.
+# Save the cleaned dataset for later use.
 
 import random
 from pathlib import Path

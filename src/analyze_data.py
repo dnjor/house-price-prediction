@@ -1,3 +1,6 @@
+# Purpose: Explore and understand the dataset.
+# Analyze distributions, statistics, and feature relationships.
+# Identify patterns that may affect the model.
 
 from pathlib import Path
 

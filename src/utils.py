@@ -1,3 +1,6 @@
+# Purpose: Store reusable helper functions.
+# Avoid repeating common operations across project files.
+# Keep general utilities separate from model logic.
 
 import csv
 from pathlib import Path
