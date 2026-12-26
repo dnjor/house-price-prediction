@@ -56,6 +56,12 @@ print("MAE:", mae)
 print("MSE:", mse)
 print("RMSE:", rmse)
 
+print("Initial Training Loss:", loss_history[0])
+print("Final Training Loss:", loss_history[-1])
+
+print("Learned Weights:", model.weights)
+print("Learned Bias:", model.bias)
+
 
 # 7. Compare actual and predicted prices
 print("\nActual vs Predicted Prices")
@@ -66,3 +72,14 @@ for actual, predicted in zip(testing_prices[:10], predicted_prices[:10]):
         f"Actual: ${actual:,.2f} | "
         f"Predicted: ${predicted:,.2f}"
     )
+
+import matplotlib.pyplot as plt
+
+plt.plot(loss_history)
+
+plt.xlabel("Epochs")
+plt.ylabel("Training Loss")
+plt.title("Training Loss Over Time")
+
+plt.grid(True)
+plt.show()

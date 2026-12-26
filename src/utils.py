@@ -14,7 +14,7 @@ def load_csv(file_path):
         return list(reader)
 
 
-DATA_COLUMNS = ["sqft_living", "price"]
+DATA_COLUMNS = ["sqft_living", "price", "bedrooms", "bathrooms"]
 
 
 def is_valid_number(value):

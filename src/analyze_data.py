@@ -28,7 +28,7 @@ def main():
     project_root = Path(__file__).resolve().parent.parent
 
     file_path = (
-        project_root / "data" / "processed" / "house_prices_100.csv"
+        project_root / "data" / "processed" / "house_prices_100_multi.csv"
     )
 
     data = load_csv(file_path)
